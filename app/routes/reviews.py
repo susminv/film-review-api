@@ -18,15 +18,6 @@ router = APIRouter(
     tags=["Reviews"]
 )
 
-#------------------------------------------Handle pydantic validation errors------------------------------------------#
-fastapp = FastAPI()
-@fastapp.exception_handler(ValidationError)
-async def validation_exception_handler(request: Request, exc: ValidationError):
-    return JSONResponse(
-        status_code=400,
-        content={"detail": exc.errors()}
-    )
-
 #------------------------------------------GET operations for film reviews------------------------------------------#
 # GET : All reviews
 @router.get("/get-film-reviews", response_model=list[ReviewResponse])
